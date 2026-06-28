@@ -1,5 +1,5 @@
 admin.html
 *.cmd
+*.sh
 node_modules/
 .env
-.sh
