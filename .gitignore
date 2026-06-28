@@ -2,3 +2,4 @@ admin.html
 *.cmd
 node_modules/
 .env
+.sh
