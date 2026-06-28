@@ -1,5 +1,4 @@
+admin.html
 *.cmd
 node_modules/
-.env 
-admin.html
-.gitignore
+.env
