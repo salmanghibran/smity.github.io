@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salman Ghibran | 3D Artist Portfolio</title>
+  <meta name="description" content="Immersive 3D Artist Portfolio of Salman Ghibran. Explore custom 3D environments, concept designs, and sound-infused VFX reels.">
+  
+  <!-- Preload fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- 3D Mouse Parallax Background -->
+  <div id="parallax-bg" aria-hidden="true">
+    <div class="parallax-layer layer-1" style="background-image: url('assets/background_layer1.png');"></div>
+    <div class="parallax-layer layer-2" style="background-image: url('assets/background_layer2.png');"></div>
+    <div class="parallax-layer layer-3" style="background-image: url('assets/background_layer3.png');"></div>
+  </div>
+
+  <!-- Persistent Global Premium Header -->
+  <header class="global-header">
+    <nav class="global-nav">
+      <button class="nav-link active" data-section="hero" id="nav-hero-btn">HOME</button>
+      <button class="nav-link" data-section="projects" id="nav-projects-btn">WORKS</button>
+      <button class="nav-link" data-section="about" id="nav-about-btn">ABOUT</button>
+    </nav>
+  </header>
+
+  <!-- Main Viewport Container -->
+  <main id="viewports-container">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="section active" aria-label="Welcome View">
+      <div class="hero-content">
+        <h1 class="hero-title">3D ARTIST</h1>
+        <p class="hero-subtitle">Salman Ghibran's Portfolio</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="hero-view-works-btn">View My Works</button>
+          <button class="btn btn-outline" id="hero-about-me-btn">About Me</button>
+        </div>
+      </div>
+      
+      <!-- Bottom Partner Logos -->
+      <div class="hero-partners">
+        <p class="partners-title">TRUSTED BY & PARTNERED WITH</p>
+        <div class="partners-grid">
+          <img src="assets/ClientLogo_Corpu.png" alt="Corpu Logo" class="partner-logo">
+          <img src="assets/ClientLogo_MDV.png" alt="MDV Logo" class="partner-logo">
+          <img src="assets/ClientLogo_Mandiri.png" alt="Mandiri Logo" class="partner-logo">
+          <img src="assets/ClientLogo_Trinity.png" alt="Trinity Logo" class="partner-logo">
+          <img src="assets/ClientLogo_Tristar Cropped.png" alt="Tristar Logo" class="partner-logo">
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT SECTION (Slideshow Viewer) -->
+    <section id="projects" class="section" aria-label="Projects Slideshow">
+      
+      <!-- Previous/Next Edge Controls -->
+      <button class="slider-arrow arrow-prev" id="prev-project-btn" aria-label="Previous Project">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>
+      </button>
+      
+      <button class="slider-arrow arrow-next" id="next-project-btn" aria-label="Next Project">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg>
+      </button>
+
+      <div class="project-slide-container">
+        <!-- Left Column: White Box & Overflow Image -->
+        <div class="project-left-col">
+          <div class="card-parallax-wrapper">
+            <div class="white-box-container card-content">
+              <div class="white-box"></div>
+              <!-- Overflowing 3D Subject Image -->
+              <img src="assets/Subject_1.png" alt="Project Character Model" class="project-subject" id="project-subject-img">
+              <!-- Client Logo & Job details inside white frame -->
+              <div class="project-details-bottom">
+                <div class="client-logo-wrapper">
+                  <span class="detail-label">Client</span>
+                  <div class="project-client-logos" id="project-client-logos-container"></div>
+                </div>
+                <div class="job-type-wrapper">
+                  <span class="detail-label">Job Type</span>
+                  <span class="project-job-type" id="project-job-type-text">Freelance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Meta details & Responsive Video Embed Frame -->
+        <div class="project-right-col">
+          <div class="project-meta-top">
+            <div class="meta-text-block">
+              <h2 class="project-title" id="project-title-text">Cyberpunk Alleyway</h2>
+              <div class="project-sub-meta">
+                <span class="project-year" id="project-year-text">2025</span>
+                <span class="meta-separator">•</span>
+                <span class="project-role" id="project-role-text">Lead 3D Environment Artist</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-small" id="project-view-more-btn">View More</button>
+          </div>
+          
+          <div class="project-video-frame">
+            <div class="video-embed-container">
+              <!-- Placeholder Iframe (Will be updated dynamically) -->
+              <iframe id="project-video-iframe" src="https://www.youtube.com/embed/c0mYh5H4x60" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slideshow Bottom Trigger -->
+      <div class="slider-bottom-bar">
+        <button class="btn btn-outline btn-drawer-trigger" id="open-drawer-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" class="btn-icon"><path d="M4 15h16v-2H4v2zm0 4h16v-2H4v2zm0-8h16V9H4v2zm0-6v2h16V5H4z" fill="currentColor"/></svg>
+          Browse All Projects
+        </button>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="section" aria-label="About Artist">
+      <div class="about-container">
+        <!-- Left Column: Profile Photo Frame -->
+        <div class="about-left-col">
+          <div class="profile-photo-frame">
+            <div class="frame-border-glowing"></div>
+            <img src="assets/Me.png" alt="Salman Ghibran Portrait" class="profile-photo">
+          </div>
+        </div>
+
+        <!-- Right Column: About Details -->
+        <div class="about-right-col">
+          <h2 class="about-headline">Bringing your ideas to Life!</h2>
+          <p class="about-bio">
+            I am Salman Ghibran, a passionate 3D artist specializing in immersive environments, high-fidelity character sculpting, and dynamic procedural shader creations. With over five years of industry experience, I merge technical workflows across Unreal Engine and Houdini with custom, synth-driven sound design to create cinematic experiences that captivate and linger.
+          </p>
+
+          <!-- Mastered Softwares Grid with Tooltips -->
+          <div class="software-section">
+            <h3 class="subsection-title">MASTERED SOFTWARE</h3>
+            <div class="software-grid">
+              <div class="software-item" data-tooltip="Autodesk Maya">
+                <img src="assets/SoftwareIcon_AutodeskMaya.png" alt="Autodesk Maya">
+              </div>
+              <div class="software-item" data-tooltip="Substance Painter">
+                <img src="assets/SoftwareIcon_SubstancePainter.png" alt="Substance Painter">
+              </div>
+              <div class="software-item" data-tooltip="Blender">
+                <img src="assets/SoftwareIcon_Blender.png" alt="Blender">
+              </div>
+              <div class="software-item" data-tooltip="Photoshop">
+                <img src="assets/SoftwareIcon_Photoshop.png" alt="Photoshop">
+              </div>
+              <div class="software-item" data-tooltip="After Effects">
+                <img src="assets/SoftwareIcon_AfterEffects.png" alt="After Effects">
+              </div>
+              <div class="software-item" data-tooltip="Premiere Pro">
+                <img src="assets/SoftwareIcon_PremierePro.png" alt="Premiere Pro">
+              </div>
+              <div class="software-item" data-tooltip="FL Studio">
+                <img src="assets/SoftwareIcon_FLStudio.png" alt="FL Studio">
+              </div>
+              <div class="software-item" data-tooltip="Unreal Engine">
+                <img src="assets/SoftwareIcon_UnrealEngine.png" alt="Unreal Engine">
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Me Grid -->
+          <div class="contact-section">
+            <h3 class="subsection-title">CONNECT WITH ME</h3>
+            <div class="contact-grid">
+              <a href="#" class="contact-item" aria-label="LinkedIn Profile">
+                <img src="assets/Contact_LinkedIn.png" alt="LinkedIn">
+              </a>
+              <a href="#" class="contact-item" aria-label="Email">
+                <img src="assets/Contact_Gmail.png" alt="Gmail">
+              </a>
+              <a href="#" class="contact-item" aria-label="Instagram Profile">
+                <img src="assets/Contact_Instagram.png" alt="Instagram">
+              </a>
+              <a href="#" class="contact-item" aria-label="WhatsApp Message">
+                <img src="assets/Contact_Whatsapp.png" alt="WhatsApp">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Details Blur Modal Overlay -->
+  <div id="project-modal" class="modal-overlay" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close details modal">&times;</button>
+      <div class="modal-body">
+        <div class="modal-left">
+          <h2 class="modal-project-title" id="modal-title">Cyberpunk Alleyway</h2>
+          <div class="modal-meta-row">
+            <span class="modal-year" id="modal-year">2025</span>
+            <span class="modal-separator">•</span>
+            <span class="modal-role" id="modal-role">Lead 3D Environment Artist</span>
+          </div>
+          <p class="modal-description" id="modal-description">Detailed project descriptions will load here.</p>
+        </div>
+        <div class="modal-right">
+          <h3 class="modal-section-title">SOFTWARE USED</h3>
+          <div class="modal-software-grid" id="modal-softwares-container">
+            <!-- Software icons injected by JS -->
+          </div>
+          <a href="#" class="btn btn-primary modal-action-btn" id="modal-watch-link" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" class="btn-icon"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            Watch Full Video
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-up Drawer Panel -->
+  <div id="project-drawer" class="drawer-overlay" aria-hidden="true">
+    <div class="drawer-panel">
+      <!-- Top drag handle / indicator bar -->
+      <div class="drawer-header">
+        <div class="drawer-indicator"></div>
+        <h3 class="drawer-title">BROWSE ALL PROJECTS</h3>
+        <button class="btn btn-outline btn-small" id="drawer-back-btn">Back Out</button>
+      </div>
+      <div class="drawer-content">
+        <div class="drawer-cards-grid" id="drawer-cards-container">
+          <!-- Dynamic card item elements will be injected here by app.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Application Entry -->
+  <script src="app.js"></script>
+</body>
+</html>
