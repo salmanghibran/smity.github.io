@@ -1,0 +1,88 @@
+[
+  {
+    "id": "1",
+    "title": "Cuihsskfskdoa",
+    "year": "2025",
+    "role": "Lead 3D Environment Artist",
+    "jobType": "Fulltime",
+    "descriptionShort": "A highly detailed futuristic environment modeled in Autodesk Maya, textured in Substance Painter, and rendered in Unreal Engine 5.",
+    "descriptionFull": "A highly detailed futuristic environment modeled in Autodesk Maya, textured in Substance Painter, and rendered in Unreal Engine 5. This project focuses on volumetric lighting, realistic rain/puddle shaders, and complex parallax parallax textures to capture a grimy, neon-soaked cyberpunk aesthetic.",
+    "videoUrl": "https://www.youtube.com/embed/c0mYh5H4x60",
+    "watchFullUrl": "https://www.youtube.com/watch?v=c0mYh5H4x60",
+    "subjectImage": "assets/Subject_1.png",
+    "thumbnailImage": "assets/thumbnail_1.png",
+    "clientLogos": [
+      "assets/ClientLogo_Trinity.png"
+    ],
+    "softwareIcons": [
+      "assets/SoftwareIcon_AutodeskMaya.png",
+      "assets/SoftwareIcon_SubstancePainter.png",
+      "assets/SoftwareIcon_UnrealEngine.png",
+      "assets/SoftwareIcon_Photoshop.png"
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Mecha Guardian",
+    "year": "2026",
+    "role": "3D Character Concept Designer",
+    "jobType": "Freelance",
+    "descriptionShort": "A colossal defense robot designed for next-generation real-time applications.",
+    "descriptionFull": "A colossal defense robot designed for next-generation real-time applications. Built in Blender utilizing hard-surface modeling best practices, textured in Substance Painter with custom wear maps, and rendered in Blender Cycles. Finished with VFX detailing in After Effects.",
+    "videoUrl": "https://www.youtube.com/embed/K81lV0q_0-E",
+    "watchFullUrl": "https://www.youtube.com/watch?v=K81lV0q_0-E",
+    "subjectImage": "assets/Subject_2.png",
+    "thumbnailImage": "assets/thumbnail_2.png",
+    "clientLogos": [
+      "assets/ClientLogo_MDV.png",
+      "assets/ClientLogo_Trinity.png"
+    ],
+    "softwareIcons": [
+      "assets/SoftwareIcon_Blender.png",
+      "assets/SoftwareIcon_SubstancePainter.png",
+      "assets/SoftwareIcon_AfterEffects.png",
+      "assets/SoftwareIcon_FLStudio.png"
+    ]
+  },
+  {
+    "id": "3",
+    "title": "Echoes of the Void",
+    "year": "2026",
+    "role": "VFX & Sound Designer",
+    "jobType": "Personal Project",
+    "descriptionShort": "An abstract audiovisual experience exploring spatial gravity anomalies.",
+    "descriptionFull": "An abstract audiovisual experience exploring spatial gravity anomalies. This project showcases procedural space simulations and particles created inside Blender, composited in Premiere Pro, paired with custom synthetic ambient tracks recorded and mixed in FL Studio.",
+    "videoUrl": "https://www.youtube.com/embed/8-W7zL-g3Fw",
+    "watchFullUrl": "https://www.youtube.com/watch?v=8-W7zL-g3Fw",
+    "subjectImage": "assets/Subject_3.png",
+    "thumbnailImage": "assets/thumbnail_3.png",
+    "clientLogos": [
+      "assets/ClientLogo_Corpu.png"
+    ],
+    "softwareIcons": [
+      "assets/SoftwareIcon_Blender.png",
+      "assets/SoftwareIcon_FLStudio.png",
+      "assets/SoftwareIcon_PremierePro.png",
+      "assets/SoftwareIcon_AfterEffects.png"
+    ]
+  },
+  {
+    "id": "4",
+    "title": "Test 4",
+    "year": "2026",
+    "role": "Animanjay",
+    "jobType": "Fulltime",
+    "descriptionShort": "Deskripsiw Singkawts",
+    "descriptionFull": "Dekspirpisiw panjghanhhhhhhhhhhh ahhhhh kaciewww",
+    "videoUrl": "https://www.youtube.com/embed/PtoDBayoVi4?si=hEguwJEidU6mITqF",
+    "watchFullUrl": "https://www.youtube.com/watch?v=PtoDBayoVi4",
+    "subjectImage": "assets/Subject_4.png",
+    "thumbnailImage": "assets/thumbnail_4.png",
+    "clientLogos": [
+      "assets/ClientLogo_Trinity.png"
+    ],
+    "softwareIcons": [
+      "assets/SoftwareIcon_Blender.png"
+    ]
+  }
+]

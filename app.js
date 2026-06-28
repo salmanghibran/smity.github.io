@@ -2,48 +2,21 @@
    Salman Ghibran Portfolio - Modern JS State & Parallax Engine
    ========================================================================== */
 
-// --- PROJECT DATABASE ---
-const projectsData = [
-  {
-    id: 1,
-    title: "Cyberpunk Alleyway",
-    year: "2025",
-    role: "Lead 3D Environment Artist",
-    subjectImage: "assets/Subject_1.png",
-    clientLogo: "assets/ClientLogo_Trinity.png",
-    jobType: "Fulltime",
-    videoUrl: "https://www.youtube.com/embed/c0mYh5H4x60",
-    description: "A highly detailed futuristic environment modeled in Autodesk Maya, textured in Substance Painter, and rendered in Unreal Engine 5. This project focuses on volumetric lighting, realistic rain/puddle shaders, and complex parallax parallax textures to capture a grimy, neon-soaked cyberpunk aesthetic.",
-    softwares: ["AutodeskMaya", "SubstancePainter", "UnrealEngine", "Photoshop"],
-    watchLink: "https://www.youtube.com/watch?v=c0mYh5H4x60"
-  },
-  {
-    id: 2,
-    title: "Mecha Guardian",
-    year: "2026",
-    role: "3D Character Concept Designer",
-    subjectImage: "assets/Subject_2.png",
-    clientLogo: ["assets/ClientLogo_MDV.png", "assets/ClientLogo_Trinity.png"],
-    jobType: "Freelance",
-    videoUrl: "https://www.youtube.com/embed/K81lV0q_0-E",
-    description: "A colossal defense robot designed for next-generation real-time applications. Built in Blender utilizing hard-surface modeling best practices, textured in Substance Painter with custom wear maps, and rendered in Blender Cycles. Finished with VFX detailing in After Effects.",
-    softwares: ["Blender", "SubstancePainter", "AfterEffects", "FLStudio"],
-    watchLink: "https://www.youtube.com/watch?v=K81lV0q_0-E"
-  },
-  {
-    id: 3,
-    title: "Echoes of the Void",
-    year: "2026",
-    role: "VFX & Sound Designer",
-    subjectImage: "assets/Subject_3.png",
-    clientLogo: "assets/ClientLogo_Corpu.png",
-    jobType: "Personal Project",
-    videoUrl: "https://www.youtube.com/embed/8-W7zL-g3Fw",
-    description: "An abstract audiovisual experience exploring spatial gravity anomalies. This project showcases procedural space simulations and particles created inside Blender, composited in Premiere Pro, paired with custom synthetic ambient tracks recorded and mixed in FL Studio.",
-    softwares: ["Blender", "FLStudio", "PremierePro", "AfterEffects"],
-    watchLink: "https://www.youtube.com/watch?v=8-W7zL-g3Fw"
+// --- PROJECT DATABASE (LOADED DYNAMICALLY) ---
+let projectsData = [];
+
+// Asynchronously load the projects JSON database
+async function loadProjects() {
+  try {
+    const response = await fetch('projects.json');
+    if (!response.ok) {
+      throw new Error(`Failed to load projects.json: ${response.statusText}`);
+    }
+    projectsData = await response.json();
+  } catch (error) {
+    console.error("Error fetching projects database:", error);
   }
-];
+}
 
 // --- APP STATE ---
 let currentSectionId = "hero";
@@ -208,10 +181,10 @@ function renderProject(index, direction = 'next') {
     // Populate elements
     projectSubjectImg.src = project.subjectImage;
 
-    // Render dynamic client logos (supports single logo string or array of logos)
+    // Render dynamic client logos
     if (projectClientLogosContainer) {
       projectClientLogosContainer.innerHTML = '';
-      const logos = Array.isArray(project.clientLogo) ? project.clientLogo : [project.clientLogo];
+      const logos = project.clientLogos || [];
       logos.forEach(logoSrc => {
         const img = document.createElement('img');
         img.src = logoSrc;
@@ -273,19 +246,27 @@ function openModal() {
   modalTitle.innerText = project.title;
   modalYear.innerText = project.year;
   modalRole.innerText = project.role;
-  modalDescription.innerText = project.description;
-  modalWatchLink.href = project.watchLink;
+  modalDescription.innerText = project.descriptionFull || project.descriptionShort || '';
+  modalWatchLink.href = project.watchFullUrl;
 
   // Render software icons
   modalSoftwaresContainer.innerHTML = '';
-  project.softwares.forEach(sw => {
+  const icons = project.softwareIcons || [];
+  icons.forEach(iconPath => {
     const iconWrapper = document.createElement('div');
     iconWrapper.className = 'modal-software-icon';
-    iconWrapper.setAttribute('title', sw); // default title fallback
+    
+    // Extract name from path for tooltip/alt fallback
+    // e.g. "assets/SoftwareIcon_AutodeskMaya.png" -> "AutodeskMaya"
+    const parts = iconPath.split('/');
+    const filename = parts[parts.length - 1];
+    const swName = filename.replace('SoftwareIcon_', '').replace('.png', '');
+    
+    iconWrapper.setAttribute('title', swName);
 
     const img = document.createElement('img');
-    img.src = `assets/SoftwareIcon_${sw}.png`;
-    img.alt = sw;
+    img.src = iconPath;
+    img.alt = swName;
 
     iconWrapper.appendChild(img);
     modalSoftwaresContainer.appendChild(iconWrapper);
@@ -345,7 +326,7 @@ function initializeDrawer() {
 
     card.innerHTML = `
       <div class="card-thumbnail-box">
-        <img src="assets/thumbnail_${project.id}.png" alt="${project.title} Thumbnail" class="card-thumbnail-img">
+        <img src="${project.thumbnailImage}" alt="${project.title} Thumbnail" class="card-thumbnail-img">
       </div>
       <div class="card-info">
         <div class="card-header-row">
@@ -369,7 +350,10 @@ function initializeDrawer() {
 // ==========================================================================
 // INITIALIZE
 // ==========================================================================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  // Fetch dynamic projects database
+  await loadProjects();
+
   renderProject(currentProjectIndex);
   initializeDrawer();
 
